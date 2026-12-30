@@ -27,7 +27,7 @@ const pairs = [
   ['JavaScript Courses', 'Курсы JavaScript', 'JavaScript курстары'],
   ['Full access to every CSS lesson and topic.', 'Полный доступ ко всем урокам и темам CSS.', 'CSS боюнча бардык сабактарга жана темаларга толук мүмкүнчүлүк.'],
   ['Full access to every JavaScript lesson and topic.', 'Полный доступ ко всем урокам и темам JavaScript.', 'JavaScript боюнча бардык сабактарга жана темаларга толук мүмкүнчүлүк.'],
-  ['UNLOCKED вЂ” FREE', 'РАЗБЛОКИРОВАНО — БЕСПЛАТНО', 'АЧЫЛДЫ — АКЫСЫЗ'],
+  ['UNLOCKED — FREE', 'РАЗБЛОКИРОВАНО — БЕСПЛАТНО', 'АЧЫЛДЫ — АКЫСЫЗ'],
   ['Complete HTML for free', 'Пройти HTML бесплатно', 'HTML сабактарын акысыз бүтүрүү'],
   ['CSS and JavaScript after HTML', 'CSS и JavaScript после HTML', 'HTML бүткөндөн кийин CSS жана JavaScript'],
   ['Instant CSS and JavaScript Access', 'Мгновенный доступ к CSS и JavaScript', 'CSS жана JavaScriptке дароо мүмкүнчүлүк'],
@@ -44,10 +44,10 @@ const pairs = [
   ['Authentication failed. Please try again.', 'Не удалось войти. Попробуйте ещё раз.', 'Кирүү ишке ашкан жок. Кайра аракет кылыңыз.'],
   ['Continue with Google', 'Продолжить с Google', 'Google менен улантуу'],
   ['Continue with GitHub', 'Продолжить с GitHub', 'GitHub менен улантуу'],
-  ['ConnectingвЂ¦', 'Подключение…', 'Туташууда…'],
+  ['Connecting…', 'Подключение…', 'Туташууда…'],
   ['{completed} of {total} lessons completed', '{completed} из {total} уроков пройдено', 'Сабактардын {completed}/{total} өтүлдү'],
   ['Already have an account?', 'Уже есть аккаунт?', 'Аккаунтуңуз барбы?'],
-  ["Don't have an account?", 'РќРµС‚ Р°РєРєР°СѓРЅС‚Р°?', 'РђРєРєР°СѓРЅС‚СѓТЈСѓР· Р¶РѕРєРїСѓ?'],
+  ["Don't have an account?", 'Нет аккаунта?', 'Аккаунтуңуз жокпу?'],
   ['Log in', 'Войти', 'Кирүү'],
   ['Register', 'Зарегистрироваться', 'Катталуу'],
   ['Check your email to confirm your account, then sign in.', 'Подтвердите аккаунт по ссылке из письма, затем войдите.', 'Аккаунтуңузду электрондук кат аркылуу ырастап, андан соң кириңиз.'],
@@ -63,7 +63,7 @@ const pairs = [
   ['Amount', 'Сумма', 'Суммасы'],
   ['Status', 'Статус', 'Абалы'],
   ['Transaction ID', 'Номер транзакции', 'Транзакциянын номери'],
-  ['BILLING', 'ОПЛАТА', 'РўУЁР›УЁРњ'],
+  ['BILLING', 'ОПЛАТА', 'ТӨЛӨМ'],
   ['Refresh', 'Обновить', 'Жаңыртуу'],
   ['Try again', 'Повторить', 'Кайра аракет кылуу'],
   ['Next billing date: {date}', 'Следующая дата оплаты: {date}', 'Кийинки төлөм күнү: {date}'],
@@ -100,7 +100,6 @@ const pairs = [
   ['The function needs to return the result of adding its two parameters.', 'Функция должна возвращать сумму двух параметров.', 'Функция эки параметрдин суммасын кайтарышы керек.'],
   ['The remainder operator can tell you whether dividing n by 2 leaves anything over.', 'Оператор остатка от деления поможет проверить, делится ли n на 2 без остатка.', 'Калдык оператору n саны 2ге бөлүнгөндө калдык бар-жогун көрсөтөт.'],
   ['Consider converting the string to an array, reversing that array, and joining it back together.', 'Преобразуйте строку в массив, разверните его и объедините элементы обратно в строку.', 'Сапты массивге айландырып, аны тескери тартипке келтирип, кайра бириктирип көрүңүз.'],
-  ['A hands-on learning space for HTML, CSS, and JavaScriptвЂ”built to turn first steps into lasting skills.', 'Практическая платформа для изучения HTML, CSS и JavaScript, где первые шаги превращаются в прочные навыки.', 'HTML, CSS жана JavaScript үйрөнүү үчүн практикалык платформа — алгачкы кадамдарды бекем көндүмдөргө айлантат.'],
   ['Learning Resources', 'Учебные материалы', 'Окуу материалдары'],
   ['Platform', 'Платформа', 'Платформа'],
   ['Platform Navigation', 'Навигация по платформе', 'Платформадагы навигация'],
@@ -117,7 +116,7 @@ const pairs = [
   ['Welcome aboard,', 'Добро пожаловать,', 'Кош келдиңиз,'],
   ['Learner', 'Учащийся', 'Окуучу'],
   ['Your learning journey starts now. We will turn every small step into real progress.', 'Ваш путь обучения начинается сейчас. Каждый маленький шаг станет реальным прогрессом.', 'Окуу жолуңуз азыр башталат. Ар бир кичинекей кадам чыныгы жетишкендикке айланат.'],
-  ['LetвЂ™s personalize it', 'Настроим обучение', 'Аны ыңгайлаштыралы'],
+  ['Let’s personalize it', 'Настроим обучение', 'Окууну өзүбүзгө ылайыкташтыралы'],
   ['Welcome progress', 'Прогресс приветствия', 'Кош келүү прогресси'],
   ['Step 1 of 2', 'Шаг 1 из 2', '2 кадамдан 1-и'],
   ['What brings you here?', 'Что привело вас сюда?', 'Сизге эмне алып келди?'],
@@ -283,7 +282,7 @@ const pairs = [
   ['Unlocked', 'Разблокировано', 'Кулпу ачылды'],
   ['Resume last lesson', 'Продолжить последний урок', 'Акыркы сабакты улантуу'],
   ['XP for this lesson has been earned. Review any time!', 'XP за этот урок уже начислены. Вы можете повторить его в любое время!', 'Бул сабак үчүн XP алынды. Каалаган убакта кайталап өтүңүз!'],
-  ['Complete lesson В· +{xp} XP', 'Завершить урок · +{xp} XP', 'Сабакты аяктоо · +{xp} XP'],
+  ['Complete lesson · +{xp} XP', 'Завершить урок · +{xp} XP', 'Сабакты аяктоо · +{xp} XP'],
   ['Quizzes', 'Викторины', 'Тесттер'],
   ['Earn +{xp} XP per correct answer (once per question) and a +{bonus} XP bonus for a perfect first-try score.', 'Получайте +{xp} XP за правильный ответ (один раз за вопрос) и +{bonus} XP за идеальный результат с первой попытки.', 'Ар бир туура жооп үчүн +{xp} XP (суроого бир жолу), биринчи аракетте идеалдуу жыйынтык үчүн +{bonus} XP алыңыз.'],
   ['questions', 'вопросов', 'суроо'],
@@ -312,7 +311,7 @@ const pairs = [
   ['Coding challenges pay +{xp} XP once each. Winning {game} pays +{bonus} XP once per day.', 'За каждую задачу начисляется +{xp} XP один раз. Победа в игре «{game}» приносит +{bonus} XP раз в день.', 'Ар бир тапшырма үчүн бир жолу +{xp} XP берилет. «{game}» оюнунда жеңиш күнүнө бир жолу +{bonus} XP берет.'],
   ['Challenges', 'Задачи', 'Тапшырмалар'],
   ['Code Sprint', 'Спринт кода', 'Код спринти'],
-  ['Tip: Ctrl/вЊ + Enter to run', 'Подсказка: Ctrl/⌘ + Enter для запуска', 'Кеңеш: иштетүү үчүн Ctrl/⌘ + Enter басыңыз'],
+  ['Tip: Ctrl/⌘ + Enter to run', 'Подсказка: Ctrl/⌘ + Enter для запуска', 'Кеңеш: иштетүү үчүн Ctrl/⌘ + Enter басыңыз'],
   ['Reset', 'Сбросить', 'Баштапкы абалга келтирүү'],
   ['Run & check', 'Запустить и проверить', 'Иштетүү жана текшерүү'],
   ['Challenge passed!', 'Задача выполнена!', 'Тапшырма аткарылды!'],
@@ -322,7 +321,7 @@ const pairs = [
   ['Decide if {rounds} statements are true or false in {seconds} seconds. Get {winAt} or more right to win.', 'За {seconds} секунд определите, верны ли {rounds} утверждений. Для победы нужно не менее {winAt} правильных ответов.', '{seconds} секунд ичинде {rounds} билдирүүнүн туура же туура эместигин аныктаңыз. Жеңиш үчүн кеминде {winAt} туура жооп керек.'],
   ["Today's win bonus is already earned. Play for fun, or come back tomorrow!", 'Бонус за сегодняшнюю победу уже получен. Играйте для удовольствия или возвращайтесь завтра!', 'Бүгүнкү жеңиш бонусу мурда алынган. Көңүл ачуу үчүн ойноңуз же эртең келиңиз!'],
   ['Win today to earn +{xp} XP', 'Победите сегодня и получите +{xp} XP', 'Бүгүн жеңип, +{xp} XP алыңыз'],
-  ['Played {played} В· Won {won}', 'Игр: {played} · Побед: {won}', 'Ойнолгон: {played} · Жеңиш: {won}'],
+  ['Played {played} · Won {won}', 'Игр: {played} · Побед: {won}', 'Ойнолгон: {played} · Жеңиш: {won}'],
   ['Start game', 'Начать игру', 'Оюнду баштоо'],
   ['Round {n}/{total}', 'Раунд {n}/{total}', 'Раунд {n}/{total}'],
   ['Score {score}', 'Счёт: {score}', 'Упай: {score}'],
@@ -457,7 +456,7 @@ const pairs = [
   ['A four-digit learner. Impressive!', 'Четырёхзначный результат. Впечатляет!', 'Төрт орундуу жыйынтык. Азаматсыз!'],
   ['Reach 1,000 XP', 'Набрать 1 000 XP', '1 000 XP топтоо'],
   ['10 Completed Lessons', '10 пройденных уроков', '10 аяктаган сабак'],
-  ['Ten lessons down вЂ” the habit is forming.', 'Десять уроков пройдено — привычка формируется.', 'Он сабак бүттү — жакшы адат калыптанып жатат.'],
+  ['Ten lessons down — the habit is forming.', 'Десять уроков пройдено — привычка формируется.', 'Он сабак бүттү — жакшы адат калыптанып жатат.'],
   ['10 lessons completed', 'Пройдено 10 уроков', '10 сабак аяктады'],
   ['7-Day Learning Streak', 'Серия обучения 7 дней', '7 күндүк окуу сериясы'],
   ['Learn something every day for a week.', 'Учитесь каждый день в течение недели.', 'Бир жума бою күн сайын бир нерсе үйрөнүңүз.'],
@@ -474,7 +473,7 @@ const pairs = [
   ['What is HTML?', 'Что такое HTML?', 'HTML деген эмне?'],
   ['HTML (HyperText Markup Language) describes the structure of a page. The browser reads tags and turns them into elements on screen.', 'HTML (язык гипертекстовой разметки) описывает структуру страницы. Браузер читает теги и отображает их как элементы.', 'HTML (гипертекстти белгилөө тили) барактын түзүлүшүн сүрөттөйт. Браузер тегдерди окуп, аларды экрандагы элементтерге айландырат.'],
   ['Headings & paragraphs', 'Заголовки и абзацы', 'Баш аталыштар жана абзацтар'],
-  ['Use <h1>вЂ“<h6> for headings in order of importance and <p> for paragraphs. Only one <h1> per page is a good habit.', 'Используйте <h1>–<h6> для заголовков по уровню важности, а <p> — для абзацев. На странице рекомендуется использовать один <h1>.', 'Маанилүүлүгүнө жараша баш аталыштар үчүн <h1>–<h6>, абзацтар үчүн <p> колдонуңуз. Баракта бир гана <h1> колдонуу жакшы адат.'],
+  ['Use <h1>–<h6> for headings in order of importance and <p> for paragraphs. Only one <h1> per page is a good habit.', 'Используйте <h1>–<h6> для заголовков по уровню важности, а <p> — для абзацев. На странице рекомендуется использовать один <h1>.', 'Маанилүүлүгүнө жараша баш аталыштар үчүн <h1>–<h6>, абзацтар үчүн <p> колдонуңуз. Баракта бир гана <h1> колдонуу жакшы адат.'],
   ['Links', 'Ссылки', 'Шилтемелер'],
   ['The <a> tag creates links. The href attribute holds the destination. target="_blank" opens a new tab.', 'Тег <a> создаёт ссылки. Атрибут href содержит адрес. target="_blank" открывает новую вкладку.', '<a> теги шилтемелерди түзөт. Бара турган дарек href атрибутунда болот. target="_blank" жаңы өтмөк ачат.'],
   ['Images', 'Изображения', 'Сүрөттөр'],
@@ -524,7 +523,7 @@ const pairs = [
   ['Arrays', 'Массивы', 'Массивдер'],
   ['Arrays hold ordered lists. map, filter and reduce transform them without loops.', 'Массивы хранят упорядоченные списки. map, filter и reduce преобразуют их без циклов.', 'Массивдер иреттелген тизмелерди сактайт. map, filter жана reduce аларды циклсиз өзгөртөт.'],
   ['Objects', 'Объекты', 'Объекттер'],
-  ['Objects group related data as keyвЂ“value pairs. Access values with dot or bracket notation.', 'Объекты объединяют связанные данные в пары «ключ–значение». Получайте значения через точку или скобки.', 'Объекттер байланышкан маалыматтарды ачкыч-маани жуптары катары топтойт. Мааниге чекит же кашаа менен кайрылыңыз.'],
+  ['Objects group related data as key–value pairs. Access values with dot or bracket notation.', 'Объекты объединяют связанные данные в пары «ключ–значение». Получайте значения через точку или скобки.', 'Объекттер байланышкан маалыматтарды ачкыч-маани жуптары катары топтойт. Мааниге чекит же кашаа менен кайрылыңыз.'],
   ['Loops', 'Циклы', 'Циклдер'],
   ['for, for...of and while repeat code. for...of iterates the values of an array.', 'for, for...of и while повторяют код. for...of перебирает значения массива.', 'for, for...of жана while кодду кайталап аткарат. for...of массивдин маанилерин аралайт.'],
   ['The DOM', 'DOM', 'DOM'],
@@ -621,7 +620,7 @@ const pairs = [
   ['A four-digit learner. Impressive!', 'Четырёхзначный результат. Впечатляет!', 'Төрт орундуу жыйынтык. Азаматсыз!'],
   ['Reach 1,000 XP', 'Набрать 1 000 XP', '1 000 XP топтоо'],
   ['10 Completed Lessons', '10 пройденных уроков', '10 аяктаган сабак'],
-  ['Ten lessons down вЂ” the habit is forming.', 'Десять уроков пройдено — привычка формируется.', 'Он сабак бүттү — жакшы адат калыптанып жатат.'],
+  ['Ten lessons down — the habit is forming.', 'Десять уроков пройдено — привычка формируется.', 'Он сабак бүттү — жакшы адат калыптанып жатат.'],
   ['10 lessons completed', 'Пройдено 10 уроков', '10 сабак аяктады'],
   ['7-Day Learning Streak', 'Серия обучения 7 дней', '7 күндүк окуу сериясы'],
   ['Learn something every day for a week.', 'Учитесь каждый день в течение недели.', 'Бир жума бою күн сайын бир нерсе үйрөнүңүз.'],
@@ -657,8 +656,8 @@ const pairs = [
   ['+{xp} XP per answer', '+{xp} XP за ответ', 'ар бир жооп үчүн +{xp} XP'],
   ['+{xp} XP bonus', 'бонус +{xp} XP', '+{xp} XP бонус'],
   ['Coding challenges pay +{xp} XP once each. Winning {game} pays +{bonus} XP once per day.', 'За каждую задачу начисляется +{xp} XP один раз. Победа в игре «{game}» приносит +{bonus} XP раз в день.', 'Ар бир тапшырма үчүн бир жолу +{xp} XP берилет. «{game}» оюнунда жеңиш күнүнө бир жолу +{bonus} XP берет.'],
-  ['Correct answer В· {title}', 'Правильный ответ · {title}', 'Туура жооп · {title}'],
-  ['Perfect score В· {title}', 'Идеальный результат · {title}', 'Мыкты жыйынтык · {title}'],
+  ['Correct answer · {title}', 'Правильный ответ · {title}', 'Туура жооп · {title}'],
+  ['Perfect score · {title}', 'Идеальный результат · {title}', 'Мыкты жыйынтык · {title}'],
   ['Lesson: {title}', 'Урок: {title}', 'Сабак: {title}'],
   ['Challenge: {title}', 'Задача: {title}', 'Тапшырма: {title}'],
   ['Won {title} ({score}/{rounds})', 'Победа в игре «{title}» ({score}/{rounds})', '«{title}» оюнунда жеңиш ({score}/{rounds})'],
@@ -714,7 +713,7 @@ const pairs = [
   ['min', 'мин', 'мүн'],
   ['Completed', 'Завершено', 'Аяктады'],
   ['XP for this lesson has been earned. Review any time!', 'XP за этот урок уже начислены. Вы можете повторить его в любое время!', 'Бул сабак үчүн XP алынды. Каалаган убакта кайталап өтүңүз!'],
-  ['Complete lesson В· +{xp} XP', 'Завершить урок · +{xp} XP', 'Сабакты аяктоо · +{xp} XP'],
+  ['Complete lesson · +{xp} XP', 'Завершить урок · +{xp} XP', 'Сабакты аяктоо · +{xp} XP'],
   ['Theme', 'Тема', 'Тема'],
   ['Filter by type', 'Фильтр по типу', 'Түрү боюнча чыпкалоо'],
   ['today', 'сегодня', 'бүгүн'],
@@ -951,6 +950,9 @@ const pairs = [
   ['{name} (copy)', 'Копия: {name}', '{name} (көчүрмө)'],
   ['This plan is paused. Resume it to edit or complete scheduled tasks.', 'План приостановлен. Возобновите его, чтобы изменять и выполнять задачи.', 'План токтотулган. Тапшырмаларды өзгөртүү жана аткаруу үчүн улантыңыз.'],
   ['This plan is archived and read-only. Duplicate it to start again.', 'План в архиве и доступен только для просмотра. Создайте копию, чтобы продолжить.', 'План архивде жана көрүү үчүн гана жеткиликтүү. Улантуу үчүн көчүрмөсүн түзүңүз.'],
+  ['Learning resources', 'Учебные материалы', 'Окуу материалдары'],
+  ['Platform navigation', 'Навигация по платформе', 'Платформанын навигациясы'],
+  ['A hands-on learning space for HTML, CSS, and JavaScript—built to turn first steps into lasting skills.', 'Практическая платформа для изучения HTML, CSS и JavaScript, где первые шаги превращаются в прочные навыки.', 'HTML, CSS жана JavaScript үйрөнүү үчүн практикалык платформа — алгачкы кадамдарды бекем көндүмдөргө айлантат.'],
 ];
 
 const dictionaries = {
@@ -976,15 +978,16 @@ export function t(text, language = 'en', values = {}) {
     if (match) translated = interpolate(dictionaries[language]['{name}({args}) returned {got}, expected {expected}.'], { name: match[1], args: match[2], got: match[3], expected: match[4] });
     match = text.match(/^Lesson: (.+)$/);
     if (match) translated = interpolate(dictionaries[language]['Lesson: {title}'], { title: t(match[1], language) });
-    match = text.match(/^Correct answer В· (.+)$/);
-    if (match) translated = interpolate(dictionaries[language]['Correct answer В· {title}'], { title: t(match[1], language) });
-    match = text.match(/^Perfect score В· (.+)$/);
-    if (match) translated = interpolate(dictionaries[language]['Perfect score В· {title}'], { title: t(match[1], language) });
+    match = text.match(/^Correct answer · (.+)$/);
+    if (match) translated = interpolate(dictionaries[language]['Correct answer · {title}'], { title: t(match[1], language) });
+    match = text.match(/^Perfect score · (.+)$/);
+    if (match) translated = interpolate(dictionaries[language]['Perfect score · {title}'], { title: t(match[1], language) });
     match = text.match(/^Challenge: (.+)$/);
     if (match) translated = interpolate(dictionaries[language]['Challenge: {title}'], { title: t(match[1], language) });
     match = text.match(/^Won (.+) \((\d+)\/(\d+)\)$/);
     if (match) translated = interpolate(dictionaries[language]['Won {title} ({score}/{rounds})'], { title: t(match[1], language), score: match[2], rounds: match[3] });
-    if (match) translated = language === 'ru' ? 'Все тесты пройдены: ' + match[1] + '.' : 'Бардык тесттерден өттү: ' + match[1] + '.';
+    match = text.match(/^All (\d+) tests passed\.$/);
+    if (match) translated = interpolate(dictionaries[language]['All {count} tests passed.'], { count: match[1] });
     if (text.startsWith('Error: ')) translated = interpolate(dictionaries[language]['Error: {message}'], { message: text.slice(7) });
   }
   return translated ? interpolate(translated, values) : text;
