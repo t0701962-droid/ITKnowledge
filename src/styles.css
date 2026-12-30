@@ -3986,6 +3986,7 @@ textarea {
   top: calc(100% + 7px);
   left: 0;
   width: max(100%, 220px);
+  max-width: calc(100vw - 24px);
   max-height: min(320px, 42vh);
   padding: 6px;
   overflow-y: auto;
@@ -4016,6 +4017,9 @@ textarea {
   transition:
     color 0.14s ease,
     background 0.14s ease;
+}
+.language-dropdown .dropdown-select-option > span {
+  white-space: nowrap;
 }
 .dropdown-select-option:hover,
 .dropdown-select-option.active {
