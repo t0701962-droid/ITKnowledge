@@ -362,7 +362,6 @@ export function ProgressProvider({ children }) {
           ),
           // Aggregate counters
           upsertUserProgress(user.id, {
-            totalXp: s.xp,
             completedLessons: derived.lessonsDone,
             completedQuizzes: derived.quizzesDone,
             correctAnswers: derived.correctAnswers,
@@ -370,7 +369,6 @@ export function ProgressProvider({ children }) {
           }),
           // XP + streak row
           upsertXP(user.id, {
-            xp: s.xp,
             level: derived.level.level,
             streak: derived.streak,
             lastActivity: s.lastSession,

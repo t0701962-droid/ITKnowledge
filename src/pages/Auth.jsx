@@ -10,34 +10,40 @@ import { useErrors } from '../errors/ErrorSystem.jsx';
 
 export default function Auth({ mode: initialMode }) {
   const { state, setSettings } = useProgress();
-  const { configured, signUp, signIn, signInWithProvider } = useAuth();
+  const { configured, signUp, signIn, resetPassword, updatePassword, signInWithProvider } = useAuth();
   const { t } = useI18n();
   const { report } = useErrors();
-  const [mode, setMode] = useState(initialMode === 'signin' ? 'signin' : 'signup');
+  const [mode, setMode] = useState(['signin', 'recover', 'reset'].includes(initialMode) ? initialMode : 'signup');
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [confirmPassword, setConfirmPassword] = useState('');
   const [introStep, setIntroStep] = useState(-1);
   const [authError, setAuthError] = useState('');
+  const [authNotice, setAuthNotice] = useState('');
   const [authPending, setAuthPending] = useState(false);
   const [learningGoal, setLearningGoal] = useState('build');
   const [providerPending, setProviderPending] = useState('');
   const submitLock = useRef(false);
   const providerLock = useRef(false);
   const isSignup = mode === 'signup';
+  const isRecovery = mode === 'recover';
+  const isReset = mode === 'reset';
 
   const submit = async (event) => {
     event.preventDefault();
     if (submitLock.current || providerLock.current) return;
     submitLock.current = true;
     setAuthError('');
+    setAuthNotice('');
     setAuthPending(true);
 
     try {
+      let signupResult;
       if (isSignup) {
         const displayName = name.trim() || 'Learner';
         if (configured) {
-          await signUp(email, password, displayName);
+          signupResult = await signUp(email, password, displayName);
           // Profile row + clean state are created by ProgressContext when
           // onAuthStateChange fires. Do NOT call setSettings() here — it would
           // write to localStorage under the wrong key (guest key) and leak
@@ -46,7 +52,21 @@ export default function Auth({ mode: initialMode }) {
           // Offline / guest mode: safe to set name locally.
           setSettings({ name: displayName });
         }
-        setIntroStep(0);
+        if (configured && !signupResult?.session) {
+          setAuthNotice(t('Check your email to confirm your account before signing in.'));
+          setMode('signin');
+        } else setIntroStep(0);
+      } else if (isRecovery) {
+        if (!configured) throw new Error(t('Account sign-in is unavailable. Continue as a guest instead.'));
+        await resetPassword(email);
+        setAuthNotice(t('Password reset email sent. Check your inbox.'));
+      } else if (isReset) {
+        if (password !== confirmPassword) throw new Error(t('Passwords do not match.'));
+        await updatePassword(password);
+        setAuthNotice(t('Your password has been updated. You can sign in now.'));
+        setPassword('');
+        setConfirmPassword('');
+        setMode('signin');
       } else {
         if (!configured) {
           setAuthError(t('Account sign-in is unavailable. Continue as a guest instead.'));
@@ -88,6 +108,7 @@ export default function Auth({ mode: initialMode }) {
   const switchMode = (nextMode) => {
     if (submitLock.current || providerLock.current) return;
     setAuthError('');
+    setAuthNotice('');
     setMode(nextMode);
   };
 
@@ -220,18 +241,18 @@ export default function Auth({ mode: initialMode }) {
 
         <div className="card auth-card">
           <div className="auth-card-heading">
-            <span className="feature-icon big"><Icon name={isSignup ? 'user' : 'lock'} size={30} /></span>
-            <span className="muted small">{t(isSignup ? 'START YOUR JOURNEY' : 'WELCOME BACK')}</span>
-            <h2>{t(isSignup ? 'Create your account' : 'Sign in to your account')}</h2>
-            <p className="muted">{t(isSignup ? 'Set up your profile and start learning today.' : 'Pick up where you left off.')}</p>
+          <span className="feature-icon big"><Icon name={isSignup ? 'user' : 'lock'} size={30} /></span>
+          <span className="muted small">{t(isSignup ? 'START YOUR JOURNEY' : isRecovery ? 'PASSWORD RECOVERY' : isReset ? 'CHOOSE A NEW PASSWORD' : 'WELCOME BACK')}</span>
+          <h2>{t(isSignup ? 'Create your account' : isRecovery ? 'Forgot password?' : isReset ? 'Choose a new password' : 'Sign in to your account')}</h2>
+          <p className="muted">{t(isSignup ? 'Set up your profile and start learning today.' : isRecovery ? 'Enter your email and we will send a secure recovery link.' : isReset ? 'Choose a new password for your account.' : 'Pick up where you left off.')}</p>
           </div>
 
-          <div className="auth-tabs" role="tablist" aria-label={t('Account access')}>
+          {!isRecovery && !isReset && <div className="auth-tabs" role="tablist" aria-label={t('Account access')}>
             <button type="button" role="tab" aria-selected={isSignup} className={isSignup ? 'active' : ''} onClick={() => switchMode('signup')}>{t('Sign up')}</button>
             <button type="button" role="tab" aria-selected={!isSignup} className={!isSignup ? 'active' : ''} onClick={() => switchMode('signin')}>{t('Sign in')}</button>
-          </div>
+          </div>}
 
-          <div className="auth-provider-buttons" aria-label="Social sign-in">
+          {!isRecovery && !isReset && <div className="auth-provider-buttons" aria-label="Social sign-in">
             <button className="btn btn-ghost" type="button" disabled={!!providerPending || authPending} onClick={() => continueWithProvider('google')}>
               <span className="auth-provider-mark auth-provider-google" aria-hidden="true">G</span>
               {providerPending === 'google' ? t('Connecting…') : t('Continue with Google')}
@@ -240,7 +261,7 @@ export default function Auth({ mode: initialMode }) {
               <svg className="auth-provider-mark auth-provider-github" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.55.1.76-.24.76-.53v-2.05c-3.1.67-3.76-1.32-3.76-1.32-.5-1.29-1.23-1.63-1.23-1.63-1.01-.69.08-.68.08-.68 1.12.08 1.71 1.15 1.71 1.15 1 1.7 2.62 1.21 3.26.92.1-.72.39-1.21.71-1.49-2.48-.28-5.09-1.24-5.09-5.53 0-1.22.44-2.21 1.15-2.99-.12-.28-.5-1.42.11-2.96 0 0 .94-.3 3.05 1.14a10.6 10.6 0 0 1 5.55 0c2.11-1.44 3.05-1.14 3.05-1.14.61 1.54.23 2.68.11 2.96.72.78 1.15 1.77 1.15 2.99 0 4.3-2.62 5.24-5.11 5.52.4.35.76 1.03.76 2.08V22c0 .29.2.63.77.52A11.1 11.1 0 0 0 12 .9Z"/></svg>
               {providerPending === 'github' ? t('Connecting…') : t('Continue with GitHub')}
             </button>
-          </div>
+          </div>}
 
           <form key={mode} className="auth-form auth-form-transition" onSubmit={submit}>
             {isSignup && (
@@ -249,30 +270,37 @@ export default function Auth({ mode: initialMode }) {
                 <input autoComplete="name" name="name" placeholder={t('e.g. Alex Morgan')} required value={name} onChange={(e) => setName(e.target.value)} />
               </label>
             )}
-            <label>
+            {!isReset && <label>
               <span>{t('Email address')}</span>
               <input autoComplete="email" name="email" type="email" placeholder="you@example.com" required value={email} onChange={(e) => setEmail(e.target.value)} />
-            </label>
-            <label>
+            </label>}
+            {!isRecovery && <label>
               <span>{t('Password')}</span>
-              <input autoComplete={isSignup ? 'new-password' : 'current-password'} name="password" type="password" minLength={6} placeholder={t('At least 8 characters')} required value={password} onChange={(e) => setPassword(e.target.value)} />
-            </label>
+              <input autoComplete={isSignup || isReset ? 'new-password' : 'current-password'} name="password" type="password" minLength={8} placeholder={t('At least 8 characters')} required value={password} onChange={(e) => setPassword(e.target.value)} />
+            </label>}
+            {isReset && <label>
+              <span>{t('Confirm new password')}</span>
+              <input autoComplete="new-password" name="confirm-password" type="password" minLength={8} required value={confirmPassword} onChange={(e) => setConfirmPassword(e.target.value)} />
+            </label>}
             <button className="btn btn-primary btn-lg auth-submit" type="submit" disabled={authPending}>
-              {authPending ? '...' : t(isSignup ? 'Create account & explore' : 'Sign in & explore')} <Icon name="right" size={18} />
+              {authPending ? '...' : t(isSignup ? 'Create account & explore' : isRecovery ? 'Send recovery email' : isReset ? 'Update password' : 'Sign in & explore')} <Icon name="right" size={18} />
             </button>
           </form>
 
-          <p className="auth-mode-switch">
+          {mode === 'signin' && <p className="auth-mode-switch"><button type="button" className="link" onClick={() => switchMode('recover')}>{t('Forgot password?')}</button></p>}
+          {!isRecovery && !isReset && <p className="auth-mode-switch">
             <span>{t(isSignup ? 'Already have an account?' : "Don't have an account?")}</span>{' '}
             <button type="button" className="link" disabled={authPending || !!providerPending} onClick={() => switchMode(isSignup ? 'signin' : 'signup')}>
               {t(isSignup ? 'Log in' : 'Register')}
             </button>
-          </p>
+          </p>}
 
+          {authNotice && <p className="auth-success" role="status">{authNotice}</p>}
           {authError && <p className="auth-error" role="alert">{authError}</p>}
-          <button className="auth-guest link" type="button" onClick={() => { localStorage.setItem('itk-visited', '1'); go('home'); }}>
+          {!isRecovery && !isReset && <button className="auth-guest link" type="button" onClick={() => { localStorage.setItem('itk-visited', '1'); go('home'); }}>
             {t('Explore as a guest')} <Icon name="right" size={16} />
-          </button>
+          </button>}
+          {(isRecovery || isReset) && <button className="auth-guest link" type="button" onClick={() => switchMode('signin')}>{t('Back to sign in')}</button>}
         </div>
       </section>
 

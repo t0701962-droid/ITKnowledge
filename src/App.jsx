@@ -20,7 +20,7 @@ const parse = () => {
   const locationRoute = window.location.hash
     ? window.location.hash.replace(/^#\/?/, '')
     : window.location.pathname.replace(/^\/+|\/+$/g, '');
-  const [route = 'auth', param] = locationRoute.split('/');
+  const [route = 'auth', param] = locationRoute.split(/[?#]/, 1)[0].split('/');
   return { route: route || 'auth', param };
 };
 
@@ -150,7 +150,7 @@ export default function App() {
       <div className="app">
         <div className="bg-grid" aria-hidden="true" />
         <div className="bg-glow" aria-hidden="true" />
-        <Auth mode={param} />
+        <Auth key={param} mode={param} />
       </div>
     );
   }

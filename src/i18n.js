@@ -1,6 +1,18 @@
 ﻿import { useProgress } from './store/ProgressContext.jsx';
 
 const pairs = [
+  ['Forgot password?', 'Забыли пароль?', 'Сырсөздү унуттуңузбу?'],
+  ['Send recovery email', 'Отправить письмо для восстановления', 'Калыбына келтирүү катын жөнөтүү'],
+  ['Choose a new password', 'Придумайте новый пароль', 'Жаңы сырсөз түзүңүз'],
+  ['Confirm new password', 'Подтвердите новый пароль', 'Жаңы сырсөздү ырастаңыз'],
+  ['Password reset email sent. Check your inbox.', 'Письмо для сброса пароля отправлено. Проверьте почту.', 'Сырсөздү калыбына келтирүү каты жөнөтүлдү. Почтаңызды текшериңиз.'],
+  ['Your password has been updated. You can sign in now.', 'Пароль обновлён. Теперь можно войти.', 'Сырсөз жаңыртылды. Эми кирсеңиз болот.'],
+  ['Passwords do not match.', 'Пароли не совпадают.', 'Сырсөздөр дал келбейт.'],
+  ['Check your email to confirm your account before signing in.', 'Подтвердите аккаунт по ссылке в письме, затем войдите.', 'Кирүүдөн мурун каттагы шилтеме менен аккаунтуңузду ырастаңыз.'],
+  ['Account sign-in is unavailable. Continue as a guest instead.', 'Вход в аккаунт недоступен. Вы можете продолжить как гость.', 'Аккаунтка кирүү жеткиликсиз. Конок катары уланта аласыз.'],
+  ['Enter your email and we will send a secure recovery link.', 'Введите email, и мы отправим безопасную ссылку для восстановления.', 'Email дарегиңизди киргизиңиз, калыбына келтирүү шилтемесин жөнөтөбүз.'],
+  ['Update password', 'Обновить пароль', 'Сырсөздү жаңыртуу'],
+  ['Back to sign in', 'Вернуться ко входу', 'Кирүү бетине кайтуу'],
   ['Complete every HTML lesson to unlock CSS and JavaScript.', 'Завершите все уроки HTML, чтобы открыть CSS и JavaScript.', 'CSS жана JavaScriptти ачуу үчүн HTML сабактарынын баарын бүтүрүңүз.'],
   ['Continue learning HTML', 'Продолжить изучение HTML', 'HTML үйрөнүүнү улантуу'],
   ['UNLOCKED', 'ОТКРЫТО', 'АЧЫК'],

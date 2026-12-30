@@ -12,38 +12,49 @@ export function AuthProvider({ children }) {
   // Fetch the is_admin flag from the profiles table.
   // This is always read from the DB вЂ” the client cannot spoof it.
   const fetchAdminStatus = async (userId) => {
-    if (!isSupabaseConfigured || !userId) { setIsAdmin(false); return; }
+    if (!isSupabaseConfigured || !userId) return false;
     try {
       const { data } = await supabase
         .from('profiles')
         .select('is_admin')
         .eq('id', userId)
         .single();
-      setIsAdmin(data?.is_admin === true);
+      return data?.is_admin === true;
     } catch {
-      setIsAdmin(false);
+      return false;
     }
   };
 
   useEffect(() => {
     if (!isSupabaseConfigured) return;
 
-    supabase.auth.getSession().then(({ data }) => {
-      const s = data.session ?? null;
+    let active = true;
+    let authRevision = 0;
+    const applySession = (newSession) => {
+      const revision = ++authRevision;
+      const s = newSession ?? null;
       setSession(s);
       setUser(s?.user ?? null);
-      fetchAdminStatus(s?.user?.id ?? null);
+      setIsAdmin(false);
       setLoading(false);
+      fetchAdminStatus(s?.user?.id ?? null).then((admin) => {
+        if (active && revision === authRevision) setIsAdmin(admin);
+      });
+    };
+
+    supabase.auth.getSession().then(({ data, error }) => {
+      if (error) throw error;
+      if (active && authRevision === 0) applySession(data.session);
+    }).catch((error) => {
+      console.error('Could not restore the Supabase session.', error);
+      if (active && authRevision === 0) setLoading(false);
     });
 
     const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, newSession) => {
-      setSession(newSession ?? null);
-      setUser(newSession?.user ?? null);
-      fetchAdminStatus(newSession?.user?.id ?? null);
-      setLoading(false);
+      applySession(newSession);
     });
 
-    return () => subscription.unsubscribe();
+    return () => { active = false; subscription.unsubscribe(); };
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
   const signUp = async (email, password, displayName) => {
@@ -60,6 +71,20 @@ export function AuthProvider({ children }) {
   const signIn = async (email, password) => {
     if (!isSupabaseConfigured) throw new Error('Auth is not configured.');
     const { data, error } = await supabase.auth.signInWithPassword({ email, password });
+    if (error) throw error;
+    return data;
+  };
+
+  const resetPassword = async (email) => {
+    if (!isSupabaseConfigured) throw new Error('Auth is not configured.');
+    const redirectTo = `${window.location.origin}${window.location.pathname}#/auth/reset`;
+    const { error } = await supabase.auth.resetPasswordForEmail(email, { redirectTo });
+    if (error) throw error;
+  };
+
+  const updatePassword = async (password) => {
+    if (!isSupabaseConfigured) throw new Error('Auth is not configured.');
+    const { data, error } = await supabase.auth.updateUser({ password });
     if (error) throw error;
     return data;
   };
@@ -90,6 +115,8 @@ export function AuthProvider({ children }) {
     isAdmin,
     signUp,
     signIn,
+    resetPassword,
+    updatePassword,
     signInWithProvider,
     signOut,
   // eslint-disable-next-line react-hooks/exhaustive-deps

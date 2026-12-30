@@ -96,10 +96,9 @@ export async function fetchLessonProgress(userId) {
 // ─── user_progress (aggregate counters) ──────────────────────────────────────
 
 /**
- * Sync aggregate progress counters (derived from client state).
+ * Sync non-XP aggregate counters. XP totals are server-owned by award_xp.
  */
 export async function upsertUserProgress(userId, {
-  totalXp,
   completedLessons,
   completedQuizzes,
   correctAnswers,
@@ -109,7 +108,6 @@ export async function upsertUserProgress(userId, {
   const { error } = await supabase.from('user_progress').upsert(
     {
       user_id: userId,
-      total_xp: totalXp ?? 0,
       completed_lessons: completedLessons ?? 0,
       completed_quizzes: completedQuizzes ?? 0,
       correct_answers: correctAnswers ?? 0,
@@ -124,10 +122,10 @@ export async function upsertUserProgress(userId, {
 
 // ─── user_xp ─────────────────────────────────────────────────────────────────
 
-export async function upsertXP(userId, { xp, level, streak, lastActivity }) {
+export async function upsertXP(userId, { level, streak, lastActivity }) {
   if (!isSupabaseConfigured) return null;
   const { error } = await supabase.from('user_xp').upsert(
-    { user_id: userId, xp, level, streak, last_activity: lastActivity },
+    { user_id: userId, level, streak, last_activity: lastActivity },
     { onConflict: 'user_id' },
   );
   if (error) console.error('[supabaseSync] upsertXP:', error.message);
