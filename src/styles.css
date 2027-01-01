@@ -8162,3 +8162,10 @@ select,
 
 
 
+@media (max-width: 760px) {
+  .lesson-actions > a.btn {
+    width: min(100%, 280px);
+    align-self: center;
+  }
+}
+
