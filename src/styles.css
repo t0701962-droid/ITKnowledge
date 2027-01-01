@@ -7631,21 +7631,23 @@ select,
 
 @media (max-width: 430px) {
   .header {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-areas: "brand" "actions";
+    display: flex;
     align-items: center;
-    gap: 4px;
+    gap: 6px;
     height: auto;
-    min-height: var(--header-h);
-    padding: 8px 12px;
+    min-height: calc(56px + env(safe-area-inset-top, 0px));
+    padding: calc(6px + env(safe-area-inset-top, 0px)) 10px 6px;
+    background: var(--bg-primary);
+    border-bottom: 0;
+    box-shadow: none;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
   }
 
   .header > .logo {
-    grid-area: brand;
-    gap: 6px;
-    min-width: 0;
-    font-size: clamp(14px, 4.5vw, 16px);
+    flex: 0 0 auto;
+    gap: 0;
+    min-width: 40px;
   }
 
   .header .logo-mark,
@@ -7659,25 +7661,20 @@ select,
   }
 
   .header .logo-text {
-    display: inline;
-    min-width: 0;
-    white-space: nowrap;
-  }
-
-  .header .logo-text b {
-    display: inline;
+    display: none;
   }
 
   .header .header-right {
-    grid-area: actions;
-    justify-self: end;
+    flex: 0 0 auto;
     min-width: 0;
     margin-left: 0;
     flex-wrap: nowrap;
-    gap: 6px;
+    gap: 4px;
+    align-items: center;
+    justify-content: flex-end;
+    margin-left: auto;
   }
 
-  .header .xp-pill > span,
   .header .account-menu-btn > span,
   .header .account-menu-btn > svg:last-child,
   .header .profile-name,
@@ -7685,11 +7682,25 @@ select,
     display: none;
   }
 
+  .header .xp-pill,
   .header .account-menu-btn,
   .header .profile-btn {
     min-width: 40px;
     min-height: 40px;
     justify-content: center;
+  }
+
+  .header .xp-pill {
+    gap: 4px;
+    padding-inline: 7px;
+  }
+
+  .header .xp-pill > span {
+    display: none;
+  }
+
+  .header .account-menu-btn,
+  .header .profile-btn {
     padding: 4px;
   }
 }
