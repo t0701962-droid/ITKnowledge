@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { Header, Sidebar } from './components/Layout.jsx';
+import { Header, MobileNavigation, Sidebar } from './components/Layout.jsx';
 import RewardLayer from './components/RewardLayer.jsx';
 import { useProgress } from './store/ProgressContext.jsx';
 import Home from './pages/Home.jsx';
@@ -171,6 +171,7 @@ export default function App() {
           }
         </main>
       </div>
+      <MobileNavigation route={route} />
       <RewardLayer />
     </div>
   );

@@ -47,7 +47,11 @@ export function Header({ route }) {
     return () => document.removeEventListener('mousedown', close);
   }, []);
   useEffect(() => { setDrawer(false); setMenu(false); setAccountMenu(false); }, [route]);
-  useEffect(() => { document.body.style.overflow = drawer ? 'hidden' : ''; }, [drawer]);
+  useEffect(() => {
+    if (drawer) document.body.style.overflow = 'hidden';
+    else document.body.style.overflow = '';
+    return () => { document.body.style.overflow = ''; };
+  }, [drawer]);
 
   const initials = state.settings.name.trim().slice(0, 1).toUpperCase() || 'L';
   const signOut = () => {
@@ -141,20 +145,82 @@ export function Header({ route }) {
           <button className="icon-btn" onClick={() => setDrawer(false)} aria-label={t('Close menu')}><Icon name="close" /></button>
         </div>
         <nav className="drawer-nav">
-          {[...NAV, { path: 'achievements', label: 'Achievements', icon: 'trophy' }].map((n) => (
-            <a key={n.path} href={`#/${n.path}`} className={route === n.path ? 'active' : ''}><Icon name={n.icon} size={19} /> {t(n.label)}</a>
+          {[...NAV, { path: 'achievements', label: 'Achievements', icon: 'trophy' }].map((item) => (
+            <a key={item.path} href={`#/${item.path}`} className={route === item.path ? 'active' : ''}><Icon name={item.icon} size={19} /> {t(item.label)}</a>
           ))}
-          {isAdmin && (
-            <a href="#/admin" className={route === 'admin' ? 'active admin-nav-link' : 'admin-nav-link'}>
-              <Icon name="crown" size={19} /> Admin Panel
-            </a>
-          )}
+          {isAdmin && <a href="#/admin" className={route === 'admin' ? 'active admin-nav-link' : 'admin-nav-link'}><Icon name="crown" size={19} /> Admin Panel</a>}
         </nav>
         <div className="drawer-foot">
           <div className="muted small">{t('Level')} {stats.level.level} · {t(stats.level.name)}</div>
           <Bar pct={stats.level.pct} thin />
         </div>
       </aside>
+    </>
+  );
+}
+
+const MOBILE_PRIMARY = [
+  { path: 'home', label: 'Home', icon: 'home' },
+  { path: 'courses', label: 'Courses', icon: 'book' },
+  { path: 'path', label: 'Learning Path', icon: 'route' },
+  { path: 'practice', label: 'Practice & Games', icon: 'gamepad' },
+];
+const MOBILE_MORE = [
+  { path: 'quizzes', label: 'Quizzes', icon: 'quiz' },
+  { path: 'dashboard', label: 'Dashboard', icon: 'chart' },
+  { path: 'planner', label: 'Study Planner', icon: 'calendar' },
+  { path: 'settings', label: 'Settings', icon: 'settings' },
+  { path: 'achievements', label: 'Achievements', icon: 'trophy' },
+];
+
+export function MobileNavigation({ route }) {
+  const { t, language } = useI18n();
+  const [open, setOpen] = useState(false);
+  const touchStart = useRef(null);
+  const moreActive = MOBILE_MORE.some((item) => item.path === route) || route === 'admin';
+  const close = () => setOpen(false);
+  useEffect(() => { close(); }, [route]);
+  useEffect(() => {
+    if (!open) return undefined;
+    const onKeyDown = (event) => { if (event.key === 'Escape') close(); };
+    document.addEventListener('keydown', onKeyDown);
+    return () => document.removeEventListener('keydown', onKeyDown);
+  }, [open]);
+
+  const shortLabels = language === 'ru'
+    ? ['Главная', 'Курсы', 'Путь', 'Практика', 'Ещё']
+    : language === 'ky'
+      ? ['Башкы бет', 'Курстар', 'Жол', 'Практика', 'Дагы']
+      : ['Home', 'Courses', 'Path', 'Practice', 'More'];
+  const items = [...MOBILE_PRIMARY, { path: 'more', label: 'More', icon: 'layers' }];
+
+  return (
+    <>
+      {open && <button className="mobile-more-backdrop" aria-label={t('Close menu')} onClick={close} />}
+      <section id="mobile-more-sheet" className={`mobile-more-sheet${open ? ' open' : ''}`} role="dialog" aria-modal={open ? 'true' : undefined}
+        aria-label={language === 'ru' ? 'Дополнительные разделы' : language === 'ky' ? 'Кошумча бөлүмдөр' : 'More sections'} aria-hidden={!open} inert={!open}
+        onTouchStart={(event) => { touchStart.current = event.touches[0]?.clientY ?? null; }}
+        onTouchEnd={(event) => { const end = event.changedTouches[0]?.clientY; if (touchStart.current !== null && end - touchStart.current > 55) close(); touchStart.current = null; }}>
+        <div className="mobile-sheet-handle" aria-hidden="true" />
+        <div className="mobile-sheet-heading">
+          <h2>{language === 'ru' ? 'Ещё разделы' : language === 'ky' ? 'Башка бөлүмдөр' : 'More sections'}</h2>
+          <button className="icon-btn" onClick={close} aria-label={t('Close menu')}><Icon name="close" size={19} /></button>
+        </div>
+        <nav className="mobile-sheet-links" aria-label={language === 'ru' ? 'Дополнительная навигация' : 'Additional navigation'}>
+          {MOBILE_MORE.map((item) => <a key={item.path} href={`#/${item.path}`} className={route === item.path ? 'active' : ''} aria-current={route === item.path ? 'page' : undefined}>
+            <Icon name={item.icon} size={20} /> <span>{t(item.label)}</span>
+          </a>)}
+        </nav>
+      </section>
+      <nav className="mobile-bottom-nav" aria-label={t('Main')}>
+        {items.map((item, index) => {
+          const active = item.path === 'more' ? moreActive : route === item.path;
+          const className = `mobile-nav-item${active ? ' active' : ''}`;
+          return item.path === 'more'
+            ? <button key={item.path} type="button" className={className} onClick={() => setOpen((value) => !value)} aria-expanded={open} aria-controls="mobile-more-sheet" aria-current={active ? 'page' : undefined}><Icon name={item.icon} size={22} /><span>{shortLabels[index]}</span></button>
+            : <a key={item.path} href={`#/${item.path}`} className={className} aria-label={t(item.label)} aria-current={active ? 'page' : undefined}><Icon name={item.icon} size={22} /><span>{shortLabels[index]}</span></a>;
+        })}
+      </nav>
     </>
   );
 }
