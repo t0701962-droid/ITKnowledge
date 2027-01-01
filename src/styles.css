@@ -5881,7 +5881,7 @@ select,
   display: none;
 }
 
-@media (max-width: 760px) {
+@media (max-width: 430px) {
   .header .burger,
   .header .nav,
   .sidebar {
@@ -7624,44 +7624,73 @@ select,
   font-size: 11px;
 }
 
-.header.header-lang-ru .logo-text,
-.header.header-lang-ru .logo-text b {
+.header .logo-text,
+.header .logo-text b {
   display: inline;
 }
 
-@media (max-width: 520px) {
-  .header.header-lang-ru {
+@media (max-width: 430px) {
+  .header {
     display: grid;
-    grid-template-columns: auto minmax(0, 1fr);
-    gap: 6px 10px;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "brand" "actions";
+    align-items: center;
+    gap: 4px;
     height: auto;
     min-height: var(--header-h);
     padding: 8px 12px;
   }
-  .header.header-lang-ru .burger {
-    grid-column: 1;
-    grid-row: 1;
-  }
-  .header.header-lang-ru > .logo {
-    grid-column: 2;
-    grid-row: 1;
+
+  .header > .logo {
+    grid-area: brand;
     gap: 6px;
     min-width: 0;
-    font-size: 16px;
+    font-size: clamp(14px, 4.5vw, 16px);
   }
-  .header.header-lang-ru .logo-mark,
-  .header.header-lang-ru .logo-mark img {
+
+  .header .logo-mark,
+  .header .logo-mark img {
     width: 40px;
     height: 32px;
   }
-  .header.header-lang-ru .logo-mark {
+
+  .header .logo-mark {
     flex-basis: 40px;
   }
-  .header.header-lang-ru .header-right {
-    grid-column: 1 / -1;
-    grid-row: 2;
+
+  .header .logo-text {
+    display: inline;
+    min-width: 0;
+    white-space: nowrap;
+  }
+
+  .header .logo-text b {
+    display: inline;
+  }
+
+  .header .header-right {
+    grid-area: actions;
     justify-self: end;
+    min-width: 0;
     margin-left: 0;
+    flex-wrap: nowrap;
+    gap: 6px;
+  }
+
+  .header .xp-pill > span,
+  .header .account-menu-btn > span,
+  .header .account-menu-btn > svg:last-child,
+  .header .profile-name,
+  .header .profile-btn > svg {
+    display: none;
+  }
+
+  .header .account-menu-btn,
+  .header .profile-btn {
+    min-width: 40px;
+    min-height: 40px;
+    justify-content: center;
+    padding: 4px;
   }
 }
 .planner-legend i {
